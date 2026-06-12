@@ -1,0 +1,125 @@
+{
+  "name": "smart-contract-factory",
+  "version": "0.1.0",
+  "description": "Chain-agnostic smart contract DSL, IR, generators, and blockchain tooling orchestration.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "smart-contract-factory": "./dist/cli.js",
+    "scf": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npx tsc -p tsconfig.json",
+    "clean": "if exist dist rmdir /s /q dist",
+    "test": "npm run build && node dist/test/compiler.test.js && node dist/test/frontend.test.js",
+    "ci": "npm test",
+    "dev": "npx tsc -w -p tsconfig.json"
+  },
+  "keywords": [
+    "smart-contract",
+    "solidity",
+    "vyper",
+    "move",
+    "cairo",
+    "solana",
+    "ton",
+    "tron",
+    "venom",
+    "cardano",
+    "xrpl",
+    "zilliqa",
+    "anchor",
+    "aptos",
+    "sui",
+    "starknet",
+    "codegen",
+    "compiler"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "execa": "^9.6.0",
+    "yaml": "^2.8.1",
+    "zod": "^4.0.0"
+  },
+  "peerDependencies": {
+    "@aptos-labs/ts-sdk": ">=1",
+    "@coral-xyz/anchor": ">=0.29",
+    "@evolution-sdk/lucid": ">=0.4",
+    "@eversdk/core": ">=1",
+    "@eversdk/lib-node": ">=1",
+    "@mysten/sui": ">=1",
+    "@solana/web3.js": ">=1.95.8",
+    "@ton/ton": ">=15",
+    "@zilliqa-js/zilliqa": ">=3",
+    "ethers": ">=6",
+    "starknet": ">=6",
+    "tronweb": ">=6",
+    "viem": ">=2",
+    "xrpl": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "@aptos-labs/ts-sdk": {
+      "optional": true
+    },
+    "@coral-xyz/anchor": {
+      "optional": true
+    },
+    "@evolution-sdk/lucid": {
+      "optional": true
+    },
+    "@eversdk/core": {
+      "optional": true
+    },
+    "@eversdk/lib-node": {
+      "optional": true
+    },
+    "@mysten/sui": {
+      "optional": true
+    },
+    "@solana/web3.js": {
+      "optional": true
+    },
+    "@ton/ton": {
+      "optional": true
+    },
+    "@zilliqa-js/zilliqa": {
+      "optional": true
+    },
+    "ethers": {
+      "optional": true
+    },
+    "starknet": {
+      "optional": true
+    },
+    "tronweb": {
+      "optional": true
+    },
+    "viem": {
+      "optional": true
+    },
+    "xrpl": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

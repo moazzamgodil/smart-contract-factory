@@ -1,0 +1,13 @@
+scilla_version 0
+
+contract ZilVault
+(
+)
+
+field owner : ByStr20 = 0x0000000000000000000000000000000000000000
+field balance : Uint128 = 0
+
+transition Deposit(amount : Uint128)
+  e = {_eventname : "Deposit"};
+  event e
+end
